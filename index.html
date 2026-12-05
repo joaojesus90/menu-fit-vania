@@ -148,6 +148,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .chal{background:light-dark(#fff1d6,#3d271d);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:500}
 .wheel{font-family:"Lilita One";font-size:clamp(34px,9vw,48px);text-align:center;color:var(--red);padding:18px 0;min-height:1.6em}
 .muted{color:var(--soft);font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-areas:'. u .' 'l d r';gap:8px;justify-content:center;margin-top:12px}
+.pad button{background:var(--gold);color:#3a1a00;font-size:22px;min-height:56px;padding:0;box-shadow:0 3px 0 #b37d0f;touch-action:manipulation}
+.pad [data-d=u]{grid-area:u}.pad [data-d=l]{grid-area:l}.pad [data-d=d]{grid-area:d}.pad [data-d=r]{grid-area:r}
 .gw{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--gold);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #cv{display:block;width:100%;cursor:pointer}
 .gmsg{position:absolute;inset:auto 0 22% 0;text-align:center;color:#fff3dc;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.6)}
@@ -179,9 +182,8 @@ const PRATOS=[
  ok:'Exato. Batimentos no máximo sem pôr os pés no ginásio.',
  g:'Para os dias em que a energia acaba antes do treino, ou antes do comboio.'},
 {c:'A3',n:'Segredo do Dragão Dourado',d:'Este prato paga-se de outra forma.',rn:'Farinha de arroz + barra energética Prozis',art:'rice',
- ch:[{t:'Discreto: elevações de gémeos',d:'Sentada, faz 15 elevações de gémeos debaixo da mesa.'},
-     {t:'Corajoso: agachamentos',d:'Levanta-te e faz 10 agachamentos ao lado da mesa.'},
-     {t:'Jogo: Voa, Vânia!',d:'Passa 5 halteres sem lhes tocar. Nem precisas de te levantar.',game:true}],
+ ch:[{t:'Jogo 1: Voa, Vânia!',d:'Toca no ecrã para voar e passa 5 halteres sem lhes tocar.',game:'flappy'},
+     {t:'Jogo 2: Cobra Fit',d:'Guia a cobra com as setas e apanha 5 halteres.',game:'snake'}],
  g:'Combustível em dose dupla: um para o shaker, outro para levar na mala.'},
 {c:'A4',n:'Lenda do Panda Feliz',d:'Dizem que quem o prova nunca mais é o mesmo.',rn:'Kit Kat Chunky + gomas',art:'candy',
  q:'Qual é o principal músculo trabalhado no lat pulldown (puxada à frente)?',
@@ -298,9 +300,9 @@ function planB(i){
 }
 function challenge(i){
   const p=PRATOS[i];
-  box.innerHTML='<span class="code">'+p.c+' · '+p.n+'</span><h2>Desafio do chef 💪</h2><p class="q">Este prato não se paga com respostas. Escolhe o teu desafio:</p><div class="opts">'+
+  box.innerHTML='<span class="code">'+p.c+' · '+p.n+'</span><h2>Desafio do chef 🎮</h2><p class="q">Este prato não se paga com respostas. Escolhe o teu jogo:</p><div class="opts">'+
    p.ch.map((c,k)=>'<button class="opt" data-k="'+k+'"><b>'+c.t+'</b><br><span style="font-weight:400">'+c.d+'</span></button>').join('')+'</div>';
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=p.ch[+b.dataset.k];if(c.game)flappy(i);else doChal(i,c.d,c.t,'A mesa conta contigo em voz alta.')});
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=p.ch[+b.dataset.k];if(c.game==='snake')snake(i);else flappy(i)});
 }
 let GAME=null;
 function flappy(i){
@@ -318,9 +320,9 @@ function flappy(i){
   function end(win){over=true;run=false;
     if(win){msg('Conseguiste! 🎉','');setTimeout(()=>{GAME=null;kitchen(i,'Voaste como uma campeã. O chef está impressionado.')},900);return}
     tries++;msg('Ups! Bateste no haltere','Pontos: '+g.score+' de '+GOAL);
-    $('gr').innerHTML='<button class="btn" id="again">Tentar outra vez</button>'+(tries>=3?'<button class="ghost" id="giveup">Fazer o desafio discreto</button>':'');
+    $('gr').innerHTML='<button class="btn" id="again">Tentar outra vez</button>'+(tries>=3?'<button class="ghost" id="giveup">Experimentar a Cobra Fit</button>':'');
     $('again').onclick=()=>{$('gr').innerHTML='';reset();draw()};
-    if(tries>=3)$('giveup').onclick=()=>{GAME=null;doChal(i,PRATOS[i].ch[0].d,PRATOS[i].ch[0].t,'Sem problema, este faz-se sentada.')};
+    if(tries>=3)$('giveup').onclick=()=>{GAME=null;snake(i)};
   }
   function plate(x,y,h,top){
     ctx.fillStyle='#8a8a8a';ctx.fillRect(x+PW/2-5,y,10,h);
@@ -355,6 +357,55 @@ function flappy(i){
   cv.addEventListener('pointerdown',flap);
   box.onkeydown=e=>{if(e.code==='Space'){flap(e)}};
   head.onload=()=>{if(!run)draw()};
+  reset();draw();
+}
+function snake(i){
+  const GOAL=5,N=14;let tries=0;
+  box.innerHTML='<h2>Cobra Fit 🐍</h2><p class="muted">Usa as setas ou desliza o dedo. Apanha '+GOAL+' halteres sem bater na tua própria cauda.</p>'+
+   '<div class="gw"><canvas id="cv"></canvas><div class="gmsg" id="gm"></div></div>'+
+   '<div class="pad"><button data-d="u" aria-label="Cima">▲</button><button data-d="l" aria-label="Esquerda">◀</button><button data-d="d" aria-label="Baixo">▼</button><button data-d="r" aria-label="Direita">▶</button></div><div class="row" id="gr"></div>';
+  const cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
+  const W=cv.clientWidth,C=W/N,H=W;cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  const head=new Image();head.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(avatar(1).replace('viewBox="0 0 200 220"','xmlns="http://www.w3.org/2000/svg" viewBox="62 30 76 80"'));
+  const D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+  let g,tok=null,timer=null;
+  function msg(t,sub){$('gm').innerHTML=t?'<b>'+t+'</b>'+(sub?'<span>'+sub+'</span>':''):''}
+  function food(){let f;do{f={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}while(g.body.some(b=>b.x===f.x&&b.y===f.y));return f}
+  function reset(){g={body:[{x:6,y:7},{x:5,y:7},{x:4,y:7}],dir:[1,0],next:[1,0],score:0,run:false,over:false};g.food=food();msg('Toca numa seta para começar','')}
+  function turn(k){if(g.over)return;const v=D[k];if(!v)return;if(v[0]===-g.dir[0]&&v[1]===-g.dir[1])return;g.next=v;
+    if(!g.run){g.run=true;msg('');tok={};GAME=tok;const my=tok;timer=setInterval(()=>{if(GAME!==my){clearInterval(timer);return}step()},175)}}
+  function end(win){g.over=true;clearInterval(timer);
+    if(win){msg('Conseguiste! 🎉','');setTimeout(()=>{GAME=null;kitchen(i,'Cobra domada. O chef está impressionado.')},900);return}
+    GAME=null;tries++;msg('Ups! Mordeste a cauda','Halteres: '+g.score+' de '+GOAL);
+    $('gr').innerHTML='<button class="btn" id="again">Tentar outra vez</button>'+(tries>=3?'<button class="ghost" id="other">Experimentar o Voa, Vânia!</button>':'');
+    $('again').onclick=()=>{$('gr').innerHTML='';reset();draw()};
+    if(tries>=3)$('other').onclick=()=>flappy(i);
+  }
+  function step(){
+    g.dir=g.next;const h=g.body[0],nh={x:(h.x+g.dir[0]+N)%N,y:(h.y+g.dir[1]+N)%N};
+    if(g.body.slice(0,-1).some(b=>b.x===nh.x&&b.y===nh.y)){draw();return end(false)}
+    g.body.unshift(nh);
+    if(nh.x===g.food.x&&nh.y===g.food.y){g.score++;if(g.score>=GOAL){draw();return end(true)}g.food=food()}else g.body.pop();
+    draw();
+  }
+  function dumbbell(cx,cy){const s=C*.46;ctx.fillStyle='#d9d9d9';ctx.fillRect(cx-s,cy-3,s*2,6);ctx.fillStyle='#f2b632';
+    ctx.fillRect(cx-s-2,cy-s*.9,s*.6,s*1.8);ctx.fillRect(cx+s-s*.6+2,cy-s*.9,s*.6,s*1.8)}
+  function draw(){
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){ctx.fillStyle=(x+y)%2?'#8e1018':'#7a0c13';ctx.fillRect(x*C,y*C,C+1,C+1)}
+    dumbbell(g.food.x*C+C/2,g.food.y*C+C/2);
+    for(let k=g.body.length-1;k>0;k--){const b=g.body[k];ctx.fillStyle=k%2?'#f2b632':'#e0242e';ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(b.x*C+2,b.y*C+2,C-4,C-4,C*.3);else ctx.rect(b.x*C+2,b.y*C+2,C-4,C-4);ctx.fill()}
+    const h=g.body[0];if(head.complete&&head.naturalWidth)ctx.drawImage(head,h.x*C-C*.35,h.y*C-C*.4,C*1.7,C*1.8);
+    else{ctx.fillStyle='#eab894';ctx.beginPath();ctx.arc(h.x*C+C/2,h.y*C+C/2,C*.6,0,7);ctx.fill()}
+    ctx.fillStyle='#fff3dc';ctx.font='700 22px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText(g.score+' / '+GOAL,W/2,30);
+  }
+  box.querySelectorAll('.pad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();turn(b.dataset.d)}));
+  let sx=0,sy=0;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+  cv.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
+  const keys={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'};
+  const onKey=e=>{if(!document.body.contains(cv)){document.removeEventListener('keydown',onKey);return}if(keys[e.key]){e.preventDefault();turn(keys[e.key])}};
+  document.addEventListener('keydown',onKey);
+  head.onload=()=>draw();
   reset();draw();
 }
 function passar(i,d){
@@ -392,7 +443,7 @@ $('reset2').onclick=doReset;
 let armed=false;
 $('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Toca outra vez para confirmar';setTimeout(()=>{armed=false;$('reset').textContent='↺ Recomeçar o jogo'},3000);return}
   armed=false;$('reset').textContent='↺ Recomeçar o jogo';doReset()};
-ov.addEventListener('click',e=>{if(e.target===ov&&!box.querySelector('#bi'))close()});
+ov.addEventListener('click',e=>{if(e.target===ov&&!box.querySelector('#bi')&&!box.querySelector('#cv'))close()});
 if(st.step>=PRATOS.length){final()}else if(st.step>0){show('menu');render()}
 }
 </script>
