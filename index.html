@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Fit da Vânia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brincalhão, de jantar de Natal entre amigos
+   IDEA: o tablet de pedidos de um restaurante chinês, com um menu secreto
+   PICTURE: três pratos ilustrados, trancados até ela responder
+   COLOUR and TYPE: vermelho laca, dourado, papel de arroz; Lilita One + Rubik
+   LAYOUT: cabeçalho de tablet, grelha de pratos, janela de pedido por cima */
+:root{color-scheme:light dark;--bg:light-dark(#9e0f17,#4a0609);--paper:light-dark(#fff8ec,#2a1a14);--ink:light-dark(#2b1208,#fbeedd);--soft:light-dark(#7a5a4a,#cdb3a0);--gold:#f2b632;--red:#c8161f;--ok:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 20% 0%,rgba(255,200,80,.18),transparent 45%),repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 14px)}
+h1,h2,h3{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:12px 20px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{background:var(--gold);color:#3a1a00;font-weight:700;box-shadow:0 4px 0 #b37d0f}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b37d0f}
+.ghost{background:transparent;color:var(--ink);border:2px solid currentColor}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff3dc;padding:6px 0 14px;border-bottom:2px dashed rgba(242,182,50,.5)}
+.top .t{font-family:"Lilita One";font-size:20px;letter-spacing:.5px}
+.top .mesa{background:var(--gold);color:#3a1a00;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.lant{display:inline-block;width:18px;height:24px;border-radius:9px;background:var(--red);border:2px solid var(--gold);vertical-align:-5px;margin-right:8px;box-shadow:0 0 12px rgba(255,180,60,.7)}
+</style>
+<header class="wrap" style="padding-bottom:0">
+  <div class="top"><span class="t"><span class="lant"></span>Restaurante Dragão Fit</span><span class="mesa">Mesa da Vânia</span></div>
+</header>
+
+<style>
+.intro{background:var(--paper);border-radius:22px;padding:clamp(22px,5vw,40px);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);border:3px solid var(--gold);margin-top:18px}
+.intro h1{font-size:clamp(34px,8vw,52px);color:var(--red)}
+.intro p{max-width:46ch;margin:14px auto 22px;color:var(--soft);font-size:17px}
+.bowl{width:min(240px,70%);height:auto;display:block;margin:0 auto 10px}
+.steam{animation:rise 2.4s ease-in-out infinite;transform-origin:center}
+.steam:nth-child(2){animation-delay:.5s}.steam:nth-child(3){animation-delay:1s}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+</style>
+<main class="wrap">
+<section id="intro" class="intro">
+  <svg class="bowl" viewBox="0 0 240 170" aria-hidden="true">
+    <path class="steam" d="M90 60 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#e7c9a0" stroke-width="6" stroke-linecap="round"/>
+    <path class="steam" d="M120 56 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#e7c9a0" stroke-width="6" stroke-linecap="round"/>
+    <path class="steam" d="M150 60 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#e7c9a0" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="120" cy="160" rx="80" ry="8" fill="rgba(0,0,0,.18)"/>
+    <path d="M20 78 h200 a100 80 0 0 1 -200 0z" fill="#c8161f"/>
+    <path d="M20 78 h200 a100 80 0 0 1 -6 26 h-188 a100 80 0 0 1 -6 -26z" fill="#a30f17"/>
+    <path d="M40 112 q80 22 160 0" fill="none" stroke="#f2b632" stroke-width="5"/>
+    <ellipse cx="120" cy="78" rx="100" ry="14" fill="#fff4e0"/>
+    <rect x="150" y="10" width="8" height="90" rx="4" transform="rotate(28 154 55)" fill="#8a5a2b"/>
+    <rect x="164" y="12" width="8" height="90" rx="4" transform="rotate(34 168 57)" fill="#a8743d"/>
+    <text x="120" y="140" text-anchor="middle" font-family="Lilita One" font-size="20" fill="#f2b632">福</text>
+  </svg>
+  <h1>Bem-vinda, Vânia!</h1>
+  <p>O chef preparou um menu secreto só para ti. Cada prato desbloqueia com uma pergunta ou um desafio. Tens duas ajudas para todo o jogo: 🙋 a ajuda do público e 🤝 passar a vez a alguém da mesa.</p>
+  <button class="btn" id="start">Ver o menu secreto</button>
+</section>
+
+<style>
+#foto[hidden]{display:none}
+.file{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#3a1a00;font-weight:700;border-radius:14px;min-height:48px;padding:12px 20px;box-shadow:0 4px 0 #b37d0f;cursor:pointer}
+.file:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.atl{display:flex;align-items:center;gap:18px;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 18px;border:3px solid var(--gold);box-shadow:0 10px 24px rgba(0,0,0,.3);margin-bottom:16px}
+.atl h3{font-size:22px;margin:2px 0 8px}.atl .prog{margin:0}
+.pic{position:relative;flex:none;width:120px;height:132px}
+.ph{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid #fff3dc;background:radial-gradient(circle at 50% 30%,#fff1d6,#e9c08a);position:relative}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.pic.l5 .ph{animation:pop .6s ease-out;border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,182,50,.5),0 0 24px rgba(242,182,50,.9)}
+.hb{position:absolute;left:-6%;right:-6%;top:16%;height:15%;background:var(--red);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-8deg)}
+.em{position:absolute;line-height:1;animation:pop .5s ease-out}
+.e-sw{top:-6px;right:-10px;font-size:26px}.e-al{left:-34px;top:38%;font-size:34px;transform:scaleX(-1)}.e-ar{right:-34px;top:38%;font-size:34px}
+.pic.l4 .e-al,.pic.l4 .e-ar,.pic.l5 .e-al,.pic.l5 .e-ar{font-size:46px;top:30%}
+.e-md{bottom:-14px;left:50%;margin-left:-16px;font-size:32px}.e-cr{top:-30px;left:50%;margin-left:-20px;font-size:40px}
+.atl.big{flex-direction:column;text-align:center;max-width:340px;margin:18px auto}.atl.big .pic{width:170px;height:185px}
+.lnk{background:none;color:var(--soft);text-decoration:underline;font-size:13px;min-height:44px;padding:0}
+#menu[hidden],#intro[hidden],#fim[hidden]{display:none}
+.mh{color:#fff3dc;margin:22px 0 4px;font-size:clamp(28px,6vw,40px)}
+.ms{color:#f7d9b0;margin:0 0 16px}
+.prog{display:flex;gap:8px;margin-bottom:18px}.prog i{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.2)}.prog i.on{background:var(--gold)}
+.dishes{display:grid;gap:14px}
+.dish{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--paper);border-radius:18px;padding:14px;border:3px solid transparent;box-shadow:0 10px 24px rgba(0,0,0,.3);text-align:left;width:100%;color:var(--ink)}
+.dish.next{border-color:var(--gold);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(242,182,50,.35),0 10px 24px rgba(0,0,0,.3)}}
+.dish.locked{opacity:.6}.dish:disabled{cursor:default}
+.dish svg{width:96px;height:96px;border-radius:14px;background:light-dark(#fde9c8,#3d271d)}
+.code{font-weight:700;color:var(--red);font-size:14px}
+.dish h3{font-size:22px;margin:2px 0 4px}
+.dish .d{color:var(--soft);font-size:15px;margin:0}
+.tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#f4e3c7,#4a3226);white-space:nowrap}
+.tag.ok{background:var(--ok);color:#fff}
+.reset{display:block;margin:26px auto 0;background:none;color:#f7d9b0;font-size:13px;min-height:44px;text-decoration:underline}
+</style>
+<section id="menu" hidden>
+  <h2 class="mh">Menu secreto de Natal</h2>
+  <p class="ms">Pede os pratos pela ordem. Preço de cada um: uma resposta certa ou um desafio.</p>
+  <p class="ms" id="aj"></p>
+  <div id="card"></div>
+  <div class="dishes" id="dishes"></div>
+  <button class="reset" id="reset">↺ Recomeçar o jogo</button>
+</section>
+
+<style>
+.fim{background:var(--paper);border-radius:22px;padding:clamp(22px,5vw,40px);text-align:center;border:3px solid var(--gold);margin-top:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.fim h1{font-size:clamp(32px,7vw,48px);color:var(--red)}
+.receipt{max-width:340px;margin:18px auto;text-align:left;font-size:15px;border-top:2px dashed var(--soft);border-bottom:2px dashed var(--soft);padding:10px 0}
+.receipt div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.receipt span:last-child{white-space:nowrap}
+.receipt .tot{font-weight:700;border-top:1px solid var(--soft);margin-top:6px;padding-top:8px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<section id="fim" class="fim" hidden>
+  <h1>Pedido completo!</h1>
+  <p style="color:var(--soft);font-size:17px;max-width:44ch;margin:12px auto 0">Bom treino, boas fotos aos pés e um Feliz Natal, Vânia. 🎄</p>
+  <div id="cardf"></div>
+  <div class="receipt" id="receipt"></div>
+  <p style="font-size:14px;color:var(--soft);margin:0">Pago pelo teu Amigo Secreto.</p>
+  <button class="ghost" id="reset2" style="margin-top:20px">↺ Recomeçar o jogo</button>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,4,2,.7);display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
+.ov[hidden]{display:none}
+@media(min-width:600px){.ov{align-items:center}}
+.box{background:var(--paper);color:var(--ink);width:100%;max-width:520px;border-radius:22px;padding:22px;border:3px solid var(--gold);max-height:92vh;overflow:auto;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.box h2{font-size:26px;margin-bottom:8px}
+.box .q{font-size:18px;font-weight:500;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{background:light-dark(#f6e6cc,#3d271d);color:var(--ink);text-align:left;font-weight:500;border:2px solid transparent}
+.opt.right{background:var(--ok);color:#fff}.opt.wrong{background:var(--red);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.row button{flex:1 1 180px}
+.reveal{display:flex;justify-content:center;margin:8px 0}.reveal svg{width:120px;height:120px;border-radius:18px;background:light-dark(#fde9c8,#3d271d);animation:pop .5s ease-out}@keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}70%{transform:scale(1.1)}}
+.bar{height:14px;border-radius:9px;background:light-dark(#f0dcbc,#4a3226);overflow:hidden;margin:16px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width 2.4s linear}
+.chal{background:light-dark(#fff1d6,#3d271d);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:500}
+.wheel{font-family:"Lilita One";font-size:clamp(34px,9vw,48px);text-align:center;color:var(--red);padding:18px 0;min-height:1.6em}
+.muted{color:var(--soft);font-size:15px}
+</style>
+<div class="ov" id="ov" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+<div class="conf" id="conf"></div>
+
+<script>
+{
+const AMIGOS=['Ana','Bruno','Filipe','Ruth','Miriam','JJ'];
+const ART={
+towel:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="84" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><rect x="18" y="30" width="60" height="50" rx="8" fill="#2f9bd6"/><rect x="18" y="30" width="60" height="16" rx="8" fill="#5cb8ea"/><rect x="18" y="64" width="60" height="6" fill="#fff" opacity=".8"/><path d="M30 26 q18 -14 36 0" fill="none" stroke="#c8161f" stroke-width="5" stroke-linecap="round"/></svg>',
+rice:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="86" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><path d="M24 34 l6 -14 h36 l6 14 v44 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6z" fill="#f4ead2"/><path d="M30 20 h36 l3 8 h-42z" fill="#d9c9a3"/><circle cx="48" cy="56" r="14" fill="#c8161f"/><path d="M41 56 q7 -10 14 0 q-7 8 -14 0z" fill="#fff"/></svg>',
+can:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="88" rx="18" ry="4" fill="rgba(0,0,0,.15)"/><rect x="32" y="20" width="32" height="66" rx="7" fill="#1d1d1d"/><rect x="34" y="18" width="28" height="6" rx="3" fill="#b9b9b9"/><path d="M32 46 h32 v18 h-32z" fill="#f2b632"/><path d="M50 40 l-8 14 h7 l-3 12 l10 -16 h-7 l3 -10z" fill="#c8161f"/></svg>',
+candy:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="86" rx="32" ry="5" fill="rgba(0,0,0,.15)"/><rect x="14" y="44" width="46" height="18" rx="4" fill="#c8161f" transform="rotate(-12 37 53)"/><rect x="18" y="47" width="38" height="4" rx="2" fill="#fff" opacity=".7" transform="rotate(-12 37 53)"/><circle cx="66" cy="62" r="9" fill="#2f9bd6"/><circle cx="76" cy="74" r="8" fill="#f2b632"/><circle cx="60" cy="78" r="8" fill="#1f8a4c"/><circle cx="78" cy="56" r="6" fill="#e94b8a"/></svg>',
+shake:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="88" rx="22" ry="4" fill="rgba(0,0,0,.15)"/><path d="M32 30 h32 l-4 54 h-24z" fill="#3a2a22"/><path d="M33 44 h30 l-2 26 h-26z" fill="#f2b632"/><rect x="30" y="20" width="36" height="12" rx="4" fill="#c8161f"/><rect x="44" y="10" width="8" height="12" rx="3" fill="#c8161f"/><text x="48" y="62" text-anchor="middle" font-family="Lilita One" font-size="12" fill="#3a2a22">PRO</text></svg>'};
+ART.gift='<svg viewBox="0 0 96 96"><ellipse cx="48" cy="86" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><rect x="20" y="44" width="56" height="40" rx="4" fill="#c8161f"/><rect x="16" y="34" width="64" height="14" rx="4" fill="#e0242e"/><rect x="44" y="34" width="8" height="50" fill="#f2b632"/><path d="M48 34 q-18 -18 -20 -4 q2 8 20 4z M48 34 q18 -18 20 -4 q-2 8 -20 4z" fill="#f2b632"/></svg>';
+ART.cloche='<svg viewBox="0 0 96 96"><ellipse cx="48" cy="84" rx="34" ry="5" fill="rgba(0,0,0,.15)"/><rect x="10" y="72" width="76" height="8" rx="4" fill="#b37d0f"/><path d="M16 72 a32 32 0 0 1 64 0z" fill="#f2b632"/><path d="M26 62 a22 22 0 0 1 14 -18" fill="none" stroke="#fff3dc" stroke-width="4" stroke-linecap="round" opacity=".8"/><circle cx="48" cy="36" r="5" fill="#b37d0f"/><text x="48" y="68" text-anchor="middle" font-family="Lilita One" font-size="18" fill="#c8161f">?</text></svg>';
+const PRATOS=[
+{c:'A1',n:'Surpresa do Imperador',d:'Ingredientes classificados. Nem o empregado sabe.',rn:'Toalha de ginásio',art:'towel',
+ q:'Quando publicas uma foto do ginásio, o que é que aparece sempre?',
+ o:['Uma selfie ao espelho','Os pés','O batido de proteína','O relógio com as calorias'],r:1,
+ ok:'Certíssimo. Os pés são as verdadeiras estrelas do treino.',
+ g:'Vai acompanhar-te em todos os treinos e nunca se vai queixar do teu suor.'},
+{c:'A2',n:'Mistério da Lua Cheia',d:'Receita passada de geração em geração, em segredo.',rn:'Bebida energética Celsius',art:'can',
+ q:'Qual é o teu cardio mais intenso?',
+ o:['30 minutos de passadeira','Spinning às 7h da manhã','Ir sozinha para o comboio em Setúbal à noite','Subir as escadas do ginásio'],r:2,
+ ok:'Exato. Batimentos no máximo sem pôr os pés no ginásio.',
+ g:'Para os dias em que a energia acaba antes do treino, ou antes do comboio.'},
+{c:'A3',n:'Segredo do Dragão Dourado',d:'Este prato paga-se de outra forma.',rn:'Farinha de arroz + barra energética Prozis',art:'rice',
+ ch:[{t:'Discreto: elevações de gémeos',d:'Sentada, faz 15 elevações de gémeos debaixo da mesa.'},
+     {t:'Corajoso: agachamentos',d:'Levanta-te e faz 10 agachamentos ao lado da mesa.'}],
+ g:'Combustível em dose dupla: um para o shaker, outro para levar na mala.'},
+{c:'A4',n:'Lenda do Panda Feliz',d:'Dizem que quem o prova nunca mais é o mesmo.',rn:'Kit Kat Chunky + gomas',art:'candy',
+ q:'Qual é o principal músculo trabalhado no lat pulldown (puxada à frente)?',
+ o:['Peitoral','Grande dorsal','Quadríceps','Tríceps'],r:1,
+ ok:'Certíssimo. O grande dorsal, o músculo das costas em "V".',
+ g:'Até as costas em V merecem um dia de folga. Doce, e sem culpa.'},
+{c:'A5',n:'Tesouro da Dinastia',d:'O chef guardou o melhor para o fim.',rn:'Proteína em pó',art:'shake',
+ q:'Quantas calorias tem 1 grama de proteína?',
+ o:['2 kcal','4 kcal','7 kcal','9 kcal'],r:1,
+ ok:'Isso mesmo, 4 kcal por grama. Já podes fazer as contas ao batido.',
+ g:'O segredo para os músculos crescerem enquanto descansas.'}];
+const DESAFIOS=['Sentada, faz 10 elevações de gémeos debaixo da mesa. Ninguém vai reparar.','Segura o copo com o braço esticado enquanto a mesa conta até 10.','Contrai o abdominal enquanto a mesa conta até 10, sem te rires.','Faz 10 encolhimentos de ombros, como quem diz "eu sabia a resposta".','Aperta a garrafa de água 15 vezes, treino de antebraço disfarçado.'];
+
+let st={step:0,pub:false,pass:false};
+try{const s=JSON.parse(localStorage.getItem('menuFitVania2')||'null');if(s&&typeof s.step==='number')st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('menuFitVania2',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const ov=$('ov'),box=$('box');
+
+const NIV=['Iniciante','Aquecimento feito','Em forma','Pernas de aço','Costas em V','Lenda Fit Imperial'];
+let AVN=0;
+function armR(l){
+  const sk='#e5a983',sh='#c98a66',w=16+l*2.2;
+  if(l<3)return '<path d="M138 146 L150 192" stroke="'+sk+'" stroke-width="'+w+'" stroke-linecap="round"/>'+
+    '<path d="M150 192 L153 236" stroke="'+sk+'" stroke-width="'+(w*.85)+'" stroke-linecap="round"/>'+
+    '<ellipse cx="139" cy="148" rx="'+(w*.62)+'" ry="'+(w*.58)+'" fill="'+sk+'"/>'+
+    '<path d="M'+(146+w*.3)+' 160 Q'+(150+w*.35)+' 176 '+(150+w*.3)+' 190" stroke="'+sh+'" stroke-width="1.5" fill="none" opacity=".6"/>';
+  const k=l-3,bx=161,by=145-w*.3;
+  return '<path d="M138 147 L178 150" stroke="'+sk+'" stroke-width="'+w+'" stroke-linecap="round"/>'+
+    '<path d="M178 150 L173 104" stroke="'+sk+'" stroke-width="'+(w*.85)+'" stroke-linecap="round"/>'+
+    '<ellipse cx="'+bx+'" cy="'+by+'" rx="'+(12+k*3)+'" ry="'+(w*.5+k*1.8)+'" fill="'+sk+'"/>'+
+    '<path d="M'+(bx-8-k*2)+' '+(by-w*.25)+' Q'+bx+' '+(by-w*.55-k*2)+' '+(bx+8+k*2)+' '+(by-w*.25)+'" stroke="#f2c7a6" stroke-width="2" fill="none" opacity=".8"/>'+
+    (l>=4?'<path d="M'+(bx-5)+' '+(by+4)+' q5 3 10 0" stroke="'+sh+'" stroke-width="1.6" fill="none"/>':'')+
+    '<ellipse cx="139" cy="147" rx="'+(w*.66)+'" ry="'+(w*.6)+'" fill="'+sk+'"/>'+
+    '<rect x="'+(173-w*.5)+'" y="'+(88-w*.1)+'" width="'+w+'" height="'+(w*.95)+'" rx="'+(w*.4)+'" fill="'+sk+'"/>'+
+    '<path d="M'+(173-w*.35)+' '+(92)+' h'+(w*.7)+' M'+(173-w*.35)+' '+(98)+' h'+(w*.7)+'" stroke="'+sh+'" stroke-width="1.3"/>';
+}
+function avatar(l){
+  const n='v'+(AVN++),a=armR(l);
+  return '<svg viewBox="0 0 200 220" role="img" aria-label="Ilustração da Vânia, nível '+l+'"><defs>'+
+  '<radialGradient id="'+n+'s" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3c6a3"/><stop offset="1" stop-color="#dc9e78"/></radialGradient>'+
+  '<linearGradient id="'+n+'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c5c36"/><stop offset="1" stop-color="#6e3d21"/></linearGradient>'+
+  '<linearGradient id="'+n+'t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0d0d"/><stop offset=".5" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>'+
+  '</defs>'+
+  (l>=5?'<circle cx="100" cy="110" r="96" fill="#f2b632" opacity=".3"/>':'')+
+  '<path d="M72 52 C60 92 58 140 62 182 L138 182 C142 140 140 92 128 52Z" fill="url(#'+n+'h)"/>'+
+  '<path d="M89 94 L89 124 Q100 132 111 124 L111 94Z" fill="#d6986f"/>'+
+  '<path d="M56 160 C58 140 74 130 90 125 L110 125 C126 130 142 140 144 160 L148 220 H52Z" fill="url(#'+n+'s)"/>'+
+  '<path d="M64 156 L72 130 L84 127 L86 162 Q100 170 114 162 L116 127 L128 130 L136 156 L142 220 H58Z" fill="url(#'+n+'t)"/>'+
+  '<path d="M88 125 Q100 152 112 125" stroke="#e9b949" stroke-width="1.2" fill="none"/><path d="M100 139 v8" stroke="#e9b949" stroke-width="1.2"/>'+
+  a+'<g transform="matrix(-1 0 0 1 200 0)">'+a+'</g>'+
+  '<ellipse cx="75" cy="76" rx="4.5" ry="8" fill="#dc9e78"/><ellipse cx="125" cy="76" rx="4.5" ry="8" fill="#dc9e78"/>'+
+  '<path d="M75 66 C75 40 125 40 125 66 C125 92 112 106 100 106 C88 106 75 92 75 66Z" fill="url(#'+n+'s)"/>'+
+  '<path d="M100 37 C84 37 73 47 72 66 C71 88 69 114 66 152 L80 154 C78 124 77 92 80 70 C82 55 92 46 100 44 C108 46 118 55 120 70 C123 92 122 124 120 154 L134 152 C131 114 129 88 128 66 C127 47 116 37 100 37Z" fill="url(#'+n+'h)"/>'+
+  '<path d="M100 37 L100 45" stroke="#e2a986" stroke-width="1.6"/>'+
+  '<path d="M84 46 C77 60 75 90 74 130 M116 46 C123 60 125 90 126 130" stroke="#bf7d4f" stroke-width="2" fill="none" opacity=".55"/>'+
+  '<circle cx="74" cy="86" r="2.4" fill="#e9b949"/><circle cx="126" cy="86" r="2.4" fill="#e9b949"/>'+
+  '<path d="M82 64 Q89 59 96 62.5 M104 62.5 Q111 59 118 64" stroke="#4e2c18" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+  '<ellipse cx="90" cy="72" rx="5.2" ry="3.2" fill="#fff"/><ellipse cx="110" cy="72" rx="5.2" ry="3.2" fill="#fff"/>'+
+  '<circle cx="90" cy="72" r="2.7" fill="#5b3820"/><circle cx="110" cy="72" r="2.7" fill="#5b3820"/>'+
+  '<circle cx="90" cy="72" r="1.2" fill="#1a0e07"/><circle cx="110" cy="72" r="1.2" fill="#1a0e07"/>'+
+  '<circle cx="91" cy="71" r=".7" fill="#fff"/><circle cx="111" cy="71" r=".7" fill="#fff"/>'+
+  '<path d="M84.5 71 Q90 66.5 95.5 71 M104.5 71 Q110 66.5 115.5 71" stroke="#3a2214" stroke-width="1.4" fill="none"/>'+
+  '<path d="M100 75 Q98.5 84 95.5 87.5 Q100 90 104.5 87.5" stroke="#c48160" stroke-width="1.4" fill="none" stroke-linecap="round"/>'+
+  '<ellipse cx="84" cy="85" rx="5" ry="3" fill="#e8846e" opacity=".3"/><ellipse cx="116" cy="85" rx="5" ry="3" fill="#e8846e" opacity=".3"/>'+
+  '<path d="M88 93 Q100 106 112 93 Q100 96 88 93Z" fill="#b14d45"/><path d="M90.5 94 Q100 100 109.5 94 Q100 96.5 90.5 94Z" fill="#fff"/>'+
+  (l>=1?'<path d="M73 55 Q100 42 127 55 L127 63 Q100 50 73 63Z" fill="#c8161f"/><path d="M73 59 Q100 46 127 59" stroke="#f2b632" stroke-width="1.3" fill="none"/>':'')+
+  (l>=2?'<path d="M134 48 q4 7 0 10 q-4 -3 0 -10Z M139 66 q4 7 0 10 q-4 -3 0 -10Z" fill="#5cb8ea"/>':'')+
+  (l>=4?'<path d="M90 126 L100 152 L110 126" stroke="#c8161f" stroke-width="4" fill="none"/><circle cx="100" cy="160" r="11" fill="#f2b632" stroke="#b37d0f" stroke-width="2"/><text x="100" y="165" text-anchor="middle" font-size="13" font-weight="700" font-family="Rubik,sans-serif" fill="#7a4a00">1</text>':'')+
+  (l>=5?'<path d="M76 38 L79 14 L90 27 L100 8 L110 27 L121 14 L124 38Z" fill="#f2b632" stroke="#b37d0f" stroke-width="1.6"/><circle cx="100" cy="22" r="2.6" fill="#c8161f"/>':'')+
+  '</svg>';
+}
+function cardHTML(big){
+  const l=Math.min(st.step,5);
+  return '<div class="atl'+(big?' big':'')+'"><div class="pic l'+l+'"><div class="ph">'+avatar(l)+'</div></div>'+
+   '<div><span class="code">Cartão de atleta</span><h3>Nível '+l+': '+NIV[l]+'</h3><div class="prog">'+PRATOS.map((_,i)=>'<i class="'+(i<st.step?'on':'')+'"></i>').join('')+'</div></div></div>';
+}
+function paintCard(el,big){el.innerHTML=cardHTML(big)}
+function show(v){$('intro').hidden=v!=='intro';$('menu').hidden=v!=='menu';$('fim').hidden=v!=='fim';window.scrollTo(0,0)}
+function render(){
+  $('aj').textContent='Ajudas: 🙋 público '+(st.pub?'(usada)':'(disponível)')+' · 🤝 passar a vez '+(st.pass?'(usada)':'(disponível)');
+  paintCard($('card'),false);
+  $('dishes').innerHTML=PRATOS.map((p,i)=>{
+    const done=i<st.step,next=i===st.step;
+    return '<button class="dish '+(next?'next':done?'':'locked')+'" data-i="'+i+'" '+(next?'':'disabled')+'>'+(done?ART.gift:ART.cloche)+
+    '<div><span class="code">'+p.c+'</span><h3>'+p.n+'</h3><p class="d">'+(done?p.g:p.d)+'</p>'+
+    '<span class="tag '+(done?'ok':'')+'">'+(done?'Servido ✓':next?'Tocar para pedir':'🔒 Trancado')+'</span></div></button>'}).join('');
+}
+function close(){ov.hidden=true;box.innerHTML=''}
+function ask(i){
+  const p=PRATOS[i];ov.hidden=false;
+  if(p.ch)return challenge(i);
+  box.innerHTML='<span class="code">'+p.c+' · '+p.n+'</span><h2>Para pedir, responde:</h2><p class="q">'+p.q+'</p><div class="opts">'+
+   p.o.map((o,k)=>'<button class="opt" data-k="'+k+'">'+(k+1)+'. '+o+'</button>').join('')+'</div><div id="pubtxt"></div>'+
+   (st.pub?'':'<div class="row"><button class="ghost" id="pub">🙋 Ajuda do público (só 1 vez)</button></div>');
+  if(!st.pub)$('pub').onclick=()=>{st.pub=true;save();$('pub').remove();
+    $('pubtxt').innerHTML='<div class="chal" style="margin-top:14px">A mesa vota! Contem até 3 e cada um mostra com os dedos o número da resposta que acha certa.</div>'};
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    if(k===p.r){b.classList.add('right');setTimeout(()=>kitchen(i,p.ok),700)}
+    else{b.classList.add('wrong');setTimeout(()=>planB(i),800)}
+  });
+}
+function doChal(i,d,title,sub){
+  box.innerHTML='<h2>'+title+'</h2><p class="muted">'+sub+'</p><div class="chal">'+d+'</div>'+
+   '<div class="row"><button class="btn" id="feito">Desafio feito</button>'+
+   (st.pass?'':'<button class="ghost" id="pass">🤝 Passar a vez (só 1 vez)</button>')+'</div>';
+  $('feito').onclick=()=>kitchen(i,'Desafio cumprido. O chef aprova.');
+  if(!st.pass)$('pass').onclick=()=>passar(i,d);
+}
+function planB(i){
+  const d=DESAFIOS[Math.floor(Math.random()*DESAFIOS.length)];
+  doChal(i,d,'Quase! Plano B 🤫','Nada que dê nas vistas, prometido.');
+}
+function challenge(i){
+  const p=PRATOS[i];
+  box.innerHTML='<span class="code">'+p.c+' · '+p.n+'</span><h2>Desafio do chef 💪</h2><p class="q">Este prato não se paga com respostas. Escolhe o teu desafio:</p><div class="opts">'+
+   p.ch.map((c,k)=>'<button class="opt" data-k="'+k+'"><b>'+c.t+'</b><br><span style="font-weight:400">'+c.d+'</span></button>').join('')+'</div>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=p.ch[+b.dataset.k];doChal(i,c.d,c.t,'A mesa conta contigo em voz alta.')});
+}
+function passar(i,d){
+  st.pass=true;save();
+  box.innerHTML='<h2>Passar a vez 🤝</h2><p class="muted">Escolhe quem da mesa faz o desafio por ti:</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">'+
+   AMIGOS.map(a=>'<button class="opt" style="text-align:center" data-a="'+a+'">'+a+'</button>').join('')+'</div>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+    box.innerHTML='<div class="wheel">'+a+'</div><div class="chal">'+a+', é contigo: '+d.charAt(0).toLowerCase()+d.slice(1)+'</div><div class="row"><button class="btn" id="ok2">Feito!</button></div>';
+    $('ok2').onclick=()=>kitchen(i,'Obrigada, '+a+'! Fico a dever-te esta.')});
+}
+function kitchen(i,msg){
+  const p=PRATOS[i];
+  box.innerHTML='<h2>Pedido enviado para a cozinha 🥢</h2><p class="muted">'+msg+'</p><div class="bar"><i id="bi"></i></div><p class="muted" id="bs">O chef está a preparar o teu '+p.c+'…</p><div id="srv"></div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('bi').style.width='100%'}));
+  setTimeout(()=>{
+    st.step=Math.max(st.step,i+1);save();render();
+    $('bs').textContent='Pronto! 💪 Subiste para o nível '+st.step+': '+NIV[Math.min(st.step,5)]+'.';
+    $('srv').innerHTML='<div class="reveal">'+ART.gift+'</div><h2 style="text-align:center;color:var(--red)">'+p.n+' está pronto!</h2><p class="muted" style="text-align:center;margin:8px 0 4px">Pista do chef:</p><div class="chal" style="text-align:center">'+p.g+'</div><p class="q" style="text-align:center;margin-top:14px">Chama o empregado JJ e abre o embrulho para descobrires. 🛎️</p>'+
+     '<div class="row"><button class="btn" id="back">'+(st.step>=PRATOS.length?'Ver a conta':'Voltar ao menu')+'</button></div>';
+    $('back').onclick=()=>{close();if(st.step>=PRATOS.length)final()};
+  },2500);
+}
+function final(){
+  $('receipt').innerHTML=PRATOS.map(p=>'<div><span>'+p.c+' '+p.n+'</span><span>0,00 €</span></div>').join('')+'<div class="tot"><span>Total</span><span>0,00 €</span></div>';
+  show('fim');paintCard($('cardf'),true);
+  const c=$('conf'),cols=['#f2b632','#c8161f','#fff3dc','#1f8a4c','#2f9bd6'];c.innerHTML='';
+  for(let k=0;k<70;k++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[k%cols.length];e.style.animationDuration=(2.5+Math.random()*2.5)+'s';e.style.animationDelay=Math.random()*1.2+'s';c.appendChild(e)}
+  setTimeout(()=>{c.innerHTML=''},6500);
+}
+const goMenu=()=>{show('menu');render()};
+$('start').onclick=goMenu;
+$('dishes').addEventListener('click',e=>{const b=e.target.closest('.dish');if(b&&!b.disabled)ask(+b.dataset.i)});
+function doReset(){st={step:0,pub:false,pass:false};save();show('intro')}
+$('reset2').onclick=doReset;
+let armed=false;
+$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Toca outra vez para confirmar';setTimeout(()=>{armed=false;$('reset').textContent='↺ Recomeçar o jogo'},3000);return}
+  armed=false;$('reset').textContent='↺ Recomeçar o jogo';doReset()};
+ov.addEventListener('click',e=>{if(e.target===ov&&!box.querySelector('#bi'))close()});
+if(st.step>=PRATOS.length){final()}else if(st.step>0){show('menu');render()}
+}
+</script>
+</body>
+</html>
