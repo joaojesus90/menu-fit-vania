@@ -62,7 +62,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <text x="120" y="140" text-anchor="middle" font-family="Lilita One" font-size="20" fill="#f2b632">福</text>
   </svg>
   <h1>Bem-vinda, Vânia!</h1>
-  <p>O chef preparou um menu secreto só para ti. Cada prato desbloqueia com uma pergunta ou um desafio. Tens duas ajudas para todo o jogo: 🙋 a ajuda do público e 🤝 passar a vez a alguém da mesa.</p>
+  <p>O chef preparou um menu secreto só para ti. Cada prato paga-se com uma pergunta ou um jogo. Bom apetite!</p>
   <button class="btn" id="start">Ver o menu secreto</button>
 </section>
 
@@ -99,12 +99,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .dish .d{color:var(--soft);font-size:15px;margin:0}
 .tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#f4e3c7,#4a3226);white-space:nowrap}
 .tag.ok{background:var(--ok);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;color:#f7d9b0;font-size:14px}
+.chip{background:var(--gold);color:#3a1a00;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.chip.used{background:rgba(255,255,255,.18);color:#f7d9b0;text-decoration:line-through}
+.dish.done{grid-template-columns:56px minmax(0,1fr);padding:10px 14px;opacity:.92}
+.dish.done svg{width:56px;height:56px}.dish.done h3{font-size:18px}.dish.done .d{font-size:14px}.dish.done .tag{margin-top:4px}
 .reset{display:block;margin:26px auto 0;background:none;color:#f7d9b0;font-size:13px;min-height:44px;text-decoration:underline}
 </style>
 <section id="menu" hidden>
   <h2 class="mh">Menu secreto de Natal</h2>
-  <p class="ms">Pede os pratos pela ordem. Preço de cada um: uma resposta certa ou um desafio.</p>
-  <p class="ms" id="aj"></p>
+  <p class="ms">Pede os pratos pela ordem.</p>
+  <div class="chips" id="aj"></div>
   <div id="card"></div>
   <div class="dishes" id="dishes"></div>
   <button class="reset" id="reset">↺ Recomeçar o jogo</button>
@@ -148,6 +153,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .chal{background:light-dark(#fff1d6,#3d271d);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:500}
 .wheel{font-family:"Lilita One";font-size:clamp(34px,9vw,48px);text-align:center;color:var(--red);padding:18px 0;min-height:1.6em}
 .muted{color:var(--soft);font-size:15px}
+.lvl{position:relative;width:150px;height:165px;margin:4px auto 6px;border-radius:16px;overflow:hidden;border:3px solid var(--gold);background:radial-gradient(circle at 50% 30%,#fff1d6,#e9c08a)}
+.lvl>div{position:absolute;inset:0}.lvl svg{width:100%;height:100%;display:block}
+.lvl .o{animation:fo 1s .5s forwards}.lvl .n{opacity:0;animation:fi 1s .5s forwards}
+@keyframes fo{to{opacity:0;transform:scale(.85)}}@keyframes fi{from{opacity:0;transform:scale(1.2)}to{opacity:1;transform:scale(1)}}
+.lvlt{text-align:center;font-family:"Lilita One",Rubik,sans-serif;font-size:24px;color:var(--red);line-height:1.1;margin:0}
+.ans{margin-top:12px;font-weight:500;text-align:center}
 .pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-areas:'. u .' 'l d r';gap:8px;justify-content:center;margin-top:12px}
 .pad button{background:var(--gold);color:#3a1a00;font-size:22px;min-height:56px;padding:0;box-shadow:0 3px 0 #b37d0f;touch-action:manipulation}
 .pad [data-d=u]{grid-area:u}.pad [data-d=l]{grid-area:l}.pad [data-d=d]{grid-area:d}.pad [data-d=r]{grid-area:r}
@@ -161,7 +172,6 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <script>
 {
-const AMIGOS=['Ana','Bruno','Filipe','Ruth','Miriam','JJ'];
 const ART={
 towel:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="84" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><rect x="18" y="30" width="60" height="50" rx="8" fill="#2f9bd6"/><rect x="18" y="30" width="60" height="16" rx="8" fill="#5cb8ea"/><rect x="18" y="64" width="60" height="6" fill="#fff" opacity=".8"/><path d="M30 26 q18 -14 36 0" fill="none" stroke="#c8161f" stroke-width="5" stroke-linecap="round"/></svg>',
 rice:'<svg viewBox="0 0 96 96"><ellipse cx="48" cy="86" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><path d="M24 34 l6 -14 h36 l6 14 v44 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6z" fill="#f4ead2"/><path d="M30 20 h36 l3 8 h-42z" fill="#d9c9a3"/><circle cx="48" cy="56" r="14" fill="#c8161f"/><path d="M41 56 q7 -10 14 0 q-7 8 -14 0z" fill="#fff"/></svg>',
@@ -186,23 +196,23 @@ const PRATOS=[
  g:'Combustível em dose dupla: um para o shaker, outro para levar na mala.'},
 {c:'A4',n:'Lenda do Panda Feliz',d:'Dizem que quem o prova nunca mais é o mesmo.',rn:'Kit Kat Chunky + gomas',art:'candy',
  q:'Qual é o principal músculo trabalhado no lat pulldown (puxada à frente)?',
- o:['Peitoral','Grande dorsal','Quadríceps','Tríceps'],r:1,
+ o:['Peitoral','Grande dorsal','Quadríceps','O músculo da paciência'],r:1,
  ok:'Certíssimo. O grande dorsal, o músculo das costas em "V".',
  g:'Até as costas em V merecem um dia de folga. Doce, e sem culpa.'},
 {c:'A5',n:'Tesouro da Dinastia',d:'O chef guardou o melhor para o fim.',rn:'Proteína em pó',art:'shake',
  q:'Quantas calorias tem 1 grama de proteína?',
- o:['2 kcal','4 kcal','7 kcal','9 kcal'],r:1,
+ o:['0 kcal, proteína não engorda','4 kcal','7 kcal','9 kcal'],r:1,
  ok:'Isso mesmo, 4 kcal por grama. Já podes fazer as contas ao batido.',
  g:'O segredo para os músculos crescerem enquanto descansas.'}];
-const DESAFIOS=['Sentada, faz 10 elevações de gémeos debaixo da mesa. Ninguém vai reparar.','Segura o copo com o braço esticado enquanto a mesa conta até 10.','Contrai o abdominal enquanto a mesa conta até 10, sem te rires.','Faz 10 encolhimentos de ombros, como quem diz "eu sabia a resposta".','Aperta a garrafa de água 15 vezes, treino de antebraço disfarçado.'];
 
-let st={step:0,pub:false,pass:false};
+let st={step:0,pub:false};
 try{const s=JSON.parse(localStorage.getItem('menuFitVania2')||'null');if(s&&typeof s.step==='number')st=s}catch(e){}
 const save=()=>{try{localStorage.setItem('menuFitVania2',JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const ov=$('ov'),box=$('box');
 
-const NIV=['Iniciante','Aquecimento feito','Em forma','Pernas de aço','Costas em V','Lenda Fit Imperial'];
+const NIV=['Iniciante','Aquecimento feito','Em forma','Domadora de Cobras','Costas em V','Lenda Fit Imperial'];
+const buzz=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 let AVN=0;
 function armR(l){
   const sk='#e5a983',sh='#c98a66',w=16+l*2.2;
@@ -263,11 +273,11 @@ function cardHTML(big){
 function paintCard(el,big){el.innerHTML=cardHTML(big)}
 function show(v){$('intro').hidden=v!=='intro';$('menu').hidden=v!=='menu';$('fim').hidden=v!=='fim';window.scrollTo(0,0)}
 function render(){
-  $('aj').textContent='Ajudas: 🙋 público '+(st.pub?'(usada)':'(disponível)')+' · 🤝 passar a vez '+(st.pass?'(usada)':'(disponível)');
+  $('aj').innerHTML='<span>Ajuda disponível:</span><span class="chip'+(st.pub?' used':'')+'">🙋 Ajuda do público</span>';
   paintCard($('card'),false);
   $('dishes').innerHTML=PRATOS.map((p,i)=>{
     const done=i<st.step,next=i===st.step;
-    return '<button class="dish '+(next?'next':done?'':'locked')+'" data-i="'+i+'" '+(next?'':'disabled')+'>'+(done?ART.gift:ART.cloche)+
+    return '<button class="dish '+(next?'next':done?'done':'locked')+'" data-i="'+i+'" '+(next?'':'disabled')+'>'+(done?ART.gift:ART.cloche)+
     '<div><span class="code">'+p.c+'</span><h3>'+p.n+'</h3><p class="d">'+(done?p.g:p.d)+'</p>'+
     '<span class="tag '+(done?'ok':'')+'">'+(done?'Servido ✓':next?'Tocar para pedir':'🔒 Trancado')+'</span></div></button>'}).join('');
 }
@@ -282,26 +292,16 @@ function ask(i){
     $('pubtxt').innerHTML='<div class="chal" style="margin-top:14px">A mesa vota! Contem até 3 e cada um mostra com os dedos o número da resposta que acha certa.</div>'};
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const k=+b.dataset.k;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-    if(k===p.r){b.classList.add('right');setTimeout(()=>kitchen(i,p.ok),700)}
-    else{b.classList.add('wrong');setTimeout(()=>planB(i),800)}
+    if(k===p.r){buzz(60);b.classList.add('right');setTimeout(()=>kitchen(i,p.ok),700)}
+    else{buzz([80,60,80]);b.classList.add('wrong');box.querySelector('.opt[data-k="'+p.r+'"]').classList.add('right');const pb=$('pub');if(pb)pb.parentNode.remove();
+      $('pubtxt').innerHTML='<p class="ans">A resposta certa era: '+p.o[p.r]+'</p>';setTimeout(()=>snake(i,{goal:3,easy:true,mini:true}),2200)}
   });
-}
-function doChal(i,d,title,sub){
-  box.innerHTML='<h2>'+title+'</h2><p class="muted">'+sub+'</p><div class="chal">'+d+'</div>'+
-   '<div class="row"><button class="btn" id="feito">Desafio feito</button>'+
-   (st.pass?'':'<button class="ghost" id="pass">🤝 Passar a vez (só 1 vez)</button>')+'</div>';
-  $('feito').onclick=()=>kitchen(i,'Desafio cumprido. O chef aprova.');
-  if(!st.pass)$('pass').onclick=()=>passar(i,d);
-}
-function planB(i){
-  const d=DESAFIOS[Math.floor(Math.random()*DESAFIOS.length)];
-  doChal(i,d,'Quase! Plano B 🤫','Nada que dê nas vistas, prometido.');
 }
 function challenge(i){snake(i)}
 let GAME=null;
-function snake(i){
-  const GOAL=5,N=14;let tries=0,easy=false;
-  box.innerHTML='<span class="code">'+PRATOS[i].c+' · '+PRATOS[i].n+'</span><h2>Desafio do chef: Cobra Fit 🐍</h2><p class="muted">Este prato paga-se a jogar. Usa as setas ou desliza o dedo. Apanha '+GOAL+' halteres e foge dos pés 🦶. Se comeres um pé, ou a tua cauda, perdes.</p>'+
+function snake(i,o){
+  o=o||{};const GOAL=o.goal||5,N=14;let tries=0,easy=!!o.easy;
+  box.innerHTML='<span class="code">'+PRATOS[i].c+' · '+PRATOS[i].n+'</span>'+(o.mini?'<h2>Quase! Plano B 🐍</h2><p class="muted">Há salvação: apanha '+GOAL+' halteres na Cobra Fit, sem pés, e o prato é teu. Usa as setas ou desliza o dedo.</p>':'<h2>Desafio do chef: Cobra Fit 🐍</h2><p class="muted">Este prato paga-se a jogar. Usa as setas ou desliza o dedo. Apanha '+GOAL+' halteres e foge dos pés 🦶. Se comeres um pé, ou a tua cauda, perdes.</p>')+
    '<div class="gw"><canvas id="cv"></canvas><div class="gmsg" id="gm"></div></div>'+
    '<div class="pad"><button data-d="u" aria-label="Cima">▲</button><button data-d="l" aria-label="Esquerda">◀</button><button data-d="d" aria-label="Baixo">▼</button><button data-d="r" aria-label="Direita">▶</button></div><div class="row" id="gr"></div>';
   const cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
@@ -319,8 +319,8 @@ function snake(i){
   function turn(k){if(g.over)return;const v=D[k];if(!v)return;if(v[0]===-g.dir[0]&&v[1]===-g.dir[1])return;g.next=v;
     if(!g.run){g.run=true;msg('');tok={};GAME=tok;const my=tok;timer=setInterval(()=>{if(GAME!==my){clearInterval(timer);return}step()},175)}}
   function end(win){g.over=true;clearInterval(timer);
-    if(win){msg('Conseguiste! 🎉','');setTimeout(()=>{GAME=null;kitchen(i,'Cobra domada. O chef está impressionado.')},900);return}
-    GAME=null;tries++;msg(win===false&&g.why==='pe'?'Ups! Comeste um pé 🦶':'Ups! Mordeste a cauda','Halteres: '+g.score+' de '+GOAL);
+    if(win){msg('Conseguiste! 🎉','');buzz([40,40,40]);setTimeout(()=>{GAME=null;kitchen(i,o.mini?'Salva pela Cobra Fit. O chef aprova.':'Cobra domada. O chef está impressionado.')},900);return}
+    GAME=null;tries++;buzz(220);msg(win===false&&g.why==='pe'?'Ups! Comeste um pé 🦶':'Ups! Mordeste a cauda','Halteres: '+g.score+' de '+GOAL);
     $('gr').innerHTML='<button class="btn" id="again">Tentar outra vez</button>'+(tries>=3&&!easy?'<button class="ghost" id="other">Jogar em modo fácil, sem pés</button>':'');
     $('again').onclick=()=>{$('gr').innerHTML='';reset();draw()};
     if(tries>=3&&!easy)$('other').onclick=()=>{easy=true;$('gr').innerHTML='';reset();draw()};
@@ -330,7 +330,7 @@ function snake(i){
     if(g.feet.some(b=>b.x===nh.x&&b.y===nh.y)){g.why='pe';g.body.unshift(nh);draw();return end(false)}
     if(g.body.slice(0,-1).some(b=>b.x===nh.x&&b.y===nh.y)){g.why='cauda';draw();return end(false)}
     g.body.unshift(nh);
-    if(nh.x===g.food.x&&nh.y===g.food.y){g.score++;if(g.score>=GOAL){draw();return end(true)}g.food=null;g.food=food();feet()}else g.body.pop();
+    if(nh.x===g.food.x&&nh.y===g.food.y){g.score++;buzz(30);if(g.score>=GOAL){draw();return end(true)}g.food=null;g.food=food();feet()}else g.body.pop();
     draw();
   }
   function dumbbell(cx,cy){const s=C*.46;ctx.fillStyle='#d9d9d9';ctx.fillRect(cx-s,cy-3,s*2,6);ctx.fillStyle='#f2b632';
@@ -354,24 +354,16 @@ function snake(i){
   head.onload=()=>draw();
   reset();draw();
 }
-function passar(i,d){
-  st.pass=true;save();
-  box.innerHTML='<h2>Passar a vez 🤝</h2><p class="muted">Escolhe quem da mesa faz o desafio por ti:</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">'+
-   AMIGOS.map(a=>'<button class="opt" style="text-align:center" data-a="'+a+'">'+a+'</button>').join('')+'</div>';
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
-    box.innerHTML='<div class="wheel">'+a+'</div><div class="chal">'+a+', é contigo: '+d.charAt(0).toLowerCase()+d.slice(1)+'</div><div class="row"><button class="btn" id="ok2">Feito!</button></div>';
-    $('ok2').onclick=()=>kitchen(i,'Obrigada, '+a+'! Fico a dever-te esta.')});
-}
 function kitchen(i,msg){
   const p=PRATOS[i];
   box.innerHTML='<h2>Pedido enviado para a cozinha 🥢</h2><p class="muted">'+msg+'</p><div class="bar"><i id="bi"></i></div><p class="muted" id="bs">O chef está a preparar o teu '+p.c+'…</p><div id="srv"></div>';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{$('bi').style.width='100%'}));
   setTimeout(()=>{
-    st.step=Math.max(st.step,i+1);save();render();
-    $('bs').textContent='Pronto! 💪 Subiste para o nível '+st.step+': '+NIV[Math.min(st.step,5)]+'.';
-    $('srv').innerHTML='<div class="reveal">'+ART.gift+'</div><h2 style="text-align:center;color:var(--red)">'+p.n+' está pronto!</h2><p class="muted" style="text-align:center;margin:8px 0 4px">Pista do chef:</p><div class="chal" style="text-align:center">'+p.g+'</div><p class="q" style="text-align:center;margin-top:14px">Chama o empregado JJ e abre o embrulho para descobrires. 🛎️</p>'+
+    const old=Math.min(st.step,5);st.step=Math.max(st.step,i+1);save();render();const nl=Math.min(st.step,5);buzz([50,40,50,40,120]);
+    $('bs').textContent='Pronto! '+p.n+' está servido.';
+    $('srv').innerHTML='<div class="lvl"><div class="o">'+avatar(old)+'</div><div class="n">'+avatar(nl)+'</div></div><p class="lvlt">Subiste de nível! 💪</p><p class="muted" style="text-align:center;margin:4px 0 0;font-weight:700">Nível '+nl+': '+NIV[nl]+'</p><p class="muted" style="text-align:center;margin:8px 0 4px">Pista do chef:</p><div class="chal" style="text-align:center">'+p.g+'</div><p class="q" style="text-align:center;margin-top:14px">Chama o empregado JJ e abre o embrulho para descobrires. 🛎️</p>'+
      '<div class="row"><button class="btn" id="back">'+(st.step>=PRATOS.length?'Ver a conta':'Voltar ao menu')+'</button></div>';
-    $('back').onclick=()=>{close();if(st.step>=PRATOS.length)final()};
+    $('back').onclick=()=>{close();if(st.step>=PRATOS.length){final();return}const nx=document.querySelector('.dish.next');if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),60)};
   },2500);
 }
 function final(){
@@ -384,7 +376,7 @@ function final(){
 const goMenu=()=>{show('menu');render()};
 $('start').onclick=goMenu;
 $('dishes').addEventListener('click',e=>{const b=e.target.closest('.dish');if(b&&!b.disabled)ask(+b.dataset.i)});
-function doReset(){st={step:0,pub:false,pass:false};save();show('intro')}
+function doReset(){st={step:0,pub:false};save();show('intro')}
 $('reset2').onclick=doReset;
 let armed=false;
 $('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Toca outra vez para confirmar';setTimeout(()=>{armed=false;$('reset').textContent='↺ Recomeçar o jogo'},3000);return}
