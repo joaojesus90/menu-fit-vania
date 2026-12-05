@@ -148,6 +148,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .chal{background:light-dark(#fff1d6,#3d271d);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:500}
 .wheel{font-family:"Lilita One";font-size:clamp(34px,9vw,48px);text-align:center;color:var(--red);padding:18px 0;min-height:1.6em}
 .muted{color:var(--soft);font-size:15px}
+.gw{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--gold);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#cv{display:block;width:100%;cursor:pointer}
+.gmsg{position:absolute;inset:auto 0 22% 0;text-align:center;color:#fff3dc;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.gmsg b{display:block;font-family:'Lilita One';font-size:28px;font-weight:400}.gmsg span{font-size:15px}
 </style>
 <div class="ov" id="ov" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 <div class="conf" id="conf"></div>
@@ -176,7 +180,8 @@ const PRATOS=[
  g:'Para os dias em que a energia acaba antes do treino, ou antes do comboio.'},
 {c:'A3',n:'Segredo do Dragão Dourado',d:'Este prato paga-se de outra forma.',rn:'Farinha de arroz + barra energética Prozis',art:'rice',
  ch:[{t:'Discreto: elevações de gémeos',d:'Sentada, faz 15 elevações de gémeos debaixo da mesa.'},
-     {t:'Corajoso: agachamentos',d:'Levanta-te e faz 10 agachamentos ao lado da mesa.'}],
+     {t:'Corajoso: agachamentos',d:'Levanta-te e faz 10 agachamentos ao lado da mesa.'},
+     {t:'Jogo: Voa, Vânia!',d:'Passa 5 halteres sem lhes tocar. Nem precisas de te levantar.',game:true}],
  g:'Combustível em dose dupla: um para o shaker, outro para levar na mala.'},
 {c:'A4',n:'Lenda do Panda Feliz',d:'Dizem que quem o prova nunca mais é o mesmo.',rn:'Kit Kat Chunky + gomas',art:'candy',
  q:'Qual é o principal músculo trabalhado no lat pulldown (puxada à frente)?',
@@ -265,7 +270,7 @@ function render(){
     '<div><span class="code">'+p.c+'</span><h3>'+p.n+'</h3><p class="d">'+(done?p.g:p.d)+'</p>'+
     '<span class="tag '+(done?'ok':'')+'">'+(done?'Servido ✓':next?'Tocar para pedir':'🔒 Trancado')+'</span></div></button>'}).join('');
 }
-function close(){ov.hidden=true;box.innerHTML=''}
+function close(){GAME=null;ov.hidden=true;box.innerHTML=''}
 function ask(i){
   const p=PRATOS[i];ov.hidden=false;
   if(p.ch)return challenge(i);
@@ -295,7 +300,62 @@ function challenge(i){
   const p=PRATOS[i];
   box.innerHTML='<span class="code">'+p.c+' · '+p.n+'</span><h2>Desafio do chef 💪</h2><p class="q">Este prato não se paga com respostas. Escolhe o teu desafio:</p><div class="opts">'+
    p.ch.map((c,k)=>'<button class="opt" data-k="'+k+'"><b>'+c.t+'</b><br><span style="font-weight:400">'+c.d+'</span></button>').join('')+'</div>';
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=p.ch[+b.dataset.k];doChal(i,c.d,c.t,'A mesa conta contigo em voz alta.')});
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=p.ch[+b.dataset.k];if(c.game)flappy(i);else doChal(i,c.d,c.t,'A mesa conta contigo em voz alta.')});
+}
+let GAME=null;
+function flappy(i){
+  const GOAL=5;let tries=0;
+  box.innerHTML='<h2>Voa, Vânia! 🏋️</h2><p class="muted">Toca no ecrã para voar. Passa '+GOAL+' halteres sem lhes tocar.</p>'+
+   '<div class="gw"><canvas id="cv"></canvas><div class="gmsg" id="gm"></div></div><div class="row" id="gr"></div>';
+  const cv=$('cv'),ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);
+  const W=cv.clientWidth,H=Math.round(Math.min(380,W*1.05));cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  const head=new Image();head.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(avatar(1).replace('viewBox="0 0 200 220"','xmlns="http://www.w3.org/2000/svg" viewBox="62 30 76 80"'));
+  const R=22,GAP=Math.max(150,H*.42),PW=56,SP=Math.max(140,W*.38);
+  let g,run=false,over=false,last=0;
+  function reset(){g={y:H*.45,v:0,pipes:[],t:1.1,score:0,ang:0};over=false;run=false;msg('Toca para começar','')}
+  function msg(t,sub){$('gm').innerHTML=t?'<b>'+t+'</b>'+(sub?'<span>'+sub+'</span>':''):''}
+  function flap(e){if(e)e.preventDefault();if(over)return;if(!run){run=true;msg('');last=performance.now();requestAnimationFrame(loop)}g.v=-380}
+  function end(win){over=true;run=false;
+    if(win){msg('Conseguiste! 🎉','');setTimeout(()=>{GAME=null;kitchen(i,'Voaste como uma campeã. O chef está impressionado.')},900);return}
+    tries++;msg('Ups! Bateste no haltere','Pontos: '+g.score+' de '+GOAL);
+    $('gr').innerHTML='<button class="btn" id="again">Tentar outra vez</button>'+(tries>=3?'<button class="ghost" id="giveup">Fazer o desafio discreto</button>':'');
+    $('again').onclick=()=>{$('gr').innerHTML='';reset();draw()};
+    if(tries>=3)$('giveup').onclick=()=>{GAME=null;doChal(i,PRATOS[i].ch[0].d,PRATOS[i].ch[0].t,'Sem problema, este faz-se sentada.')};
+  }
+  function plate(x,y,h,top){
+    ctx.fillStyle='#8a8a8a';ctx.fillRect(x+PW/2-5,y,10,h);
+    const n=Math.max(1,Math.floor(h/26));
+    for(let k=0;k<n;k++){const py=top?y+h-20-k*26:y+k*26;ctx.fillStyle=k%2?'#f2b632':'#c8161f';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,py,PW,20,6);else ctx.rect(x,py,PW,20);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(x+4,py+3,PW-8,4)}
+  }
+  function draw(){
+    const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#5a0a10');gr.addColorStop(1,'#a3121b');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(242,182,50,.18)';for(let k=0;k<5;k++){ctx.beginPath();ctx.arc((k*97+30)%W,30+(k%2)*20,6,0,7);ctx.fill()}
+    for(const p of g.pipes){plate(p.x,0,p.gy,true);plate(p.x,p.gy+GAP,H-p.gy-GAP,false)}
+    ctx.save();ctx.translate(W*.28,g.y);ctx.rotate(g.ang);
+    if(head.complete&&head.naturalWidth)ctx.drawImage(head,-R*1.25,-R*1.3,R*2.5,R*2.6);else{ctx.fillStyle='#eab894';ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill()}
+    ctx.restore();
+    ctx.fillStyle='#fff3dc';ctx.font='700 26px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText(g.score+' / '+GOAL,W/2,40);
+  }
+  function loop(now){
+    if(GAME!==loop||!run)return;
+    const dt=Math.min(.033,(now-last)/1000);last=now;
+    g.v+=1150*dt;g.y+=g.v*dt;g.ang=Math.max(-.4,Math.min(.9,g.v/600));
+    g.t-=dt;if(g.t<=0&&g.score+g.pipes.length<GOAL){g.pipes.push({x:W,gy:40+Math.random()*(H-GAP-80),done:false});g.t=1.9}
+    const hx=W*.28;
+    for(const p of g.pipes){p.x-=SP*dt;
+      if(!p.done&&p.x+PW<hx-R){p.done=true;g.score++;if(g.score>=GOAL){draw();return end(true)}}
+      if(hx+R*.8>p.x&&hx-R*.8<p.x+PW&&(g.y-R*.8<p.gy||g.y+R*.8>p.gy+GAP)){draw();return end(false)}}
+    g.pipes=g.pipes.filter(p=>p.x>-PW);
+    if(g.y<R){g.y=R;g.v=Math.max(g.v,0)}
+    if(g.y>H-R*.8){draw();return end(false)}
+    draw();requestAnimationFrame(loop);
+  }
+  GAME=loop;
+  cv.addEventListener('pointerdown',flap);
+  box.onkeydown=e=>{if(e.code==='Space'){flap(e)}};
+  head.onload=()=>{if(!run)draw()};
+  reset();draw();
 }
 function passar(i,d){
   st.pass=true;save();
