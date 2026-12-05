@@ -40,6 +40,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <style>
 .intro{background:var(--paper);border-radius:22px;padding:clamp(22px,5vw,40px);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);border:3px solid var(--gold);margin-top:18px}
 .intro h1{font-size:clamp(34px,8vw,52px);color:var(--red)}
+.badge{display:inline-block;background:var(--red);color:#fff3dc;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;margin-bottom:12px;white-space:nowrap}
 .intro p{max-width:46ch;margin:14px auto 22px;color:var(--soft);font-size:17px}
 .bowl{width:min(240px,70%);height:auto;display:block;margin:0 auto 10px}
 .steam{animation:rise 2.4s ease-in-out infinite;transform-origin:center}
@@ -61,8 +62,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <rect x="164" y="12" width="8" height="90" rx="4" transform="rotate(34 168 57)" fill="#a8743d"/>
     <text x="120" y="140" text-anchor="middle" font-family="Lilita One" font-size="20" fill="#f2b632">福</text>
   </svg>
+  <span class="badge">🎁 Amigo Secreto · Natal 2026</span>
   <h1>Bem-vinda, Vânia!</h1>
-  <p>O chef preparou um menu secreto só para ti. Cada prato paga-se com uma pergunta ou um jogo. Bom apetite!</p>
+  <p>Saíste-me no Amigo Secreto deste Natal. Esta noite sou o teu chef, o teu empregado e o teu PT. Preparei-te um menu secreto: cada prato paga-se com uma pergunta ou um jogo. Bom apetite!</p>
   <button class="btn" id="start">Ver o menu secreto</button>
 </section>
 
@@ -107,8 +109,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .reset{display:block;margin:26px auto 0;background:none;color:#f7d9b0;font-size:13px;min-height:44px;text-decoration:underline}
 </style>
 <section id="menu" hidden>
-  <h2 class="mh">Menu secreto de Natal</h2>
-  <p class="ms">Pede os pratos pela ordem.</p>
+  <h2 class="mh">Menu secreto de Natal 2026</h2>
+  <p class="ms">Preparado pelo teu Amigo Secreto. Pede os pratos pela ordem.</p>
   <div class="chips" id="aj"></div>
   <div id="card"></div>
   <div class="dishes" id="dishes"></div>
@@ -127,10 +129,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 <section id="fim" class="fim" hidden>
   <h1>Pedido completo!</h1>
-  <p style="color:var(--soft);font-size:17px;max-width:44ch;margin:12px auto 0">Bom treino, boas fotos aos pés e um Feliz Natal, Vânia. 🎄</p>
+  <p style="color:var(--soft);font-size:17px;max-width:44ch;margin:12px auto 0">Bom treino, boas fotos aos pés e um Feliz Natal de 2026, Vânia. 🎄</p>
   <div id="cardf"></div>
   <div class="receipt" id="receipt"></div>
-  <p style="font-size:14px;color:var(--soft);margin:0">Pago pelo teu Amigo Secreto.</p>
+  <p style="font-size:14px;color:var(--soft);margin:0">Pago pelo teu Amigo Secreto de 2026.</p>
+  <p style="font-family:'Lilita One',Rubik,sans-serif;font-size:22px;color:var(--red);margin:14px 0 0">Com carinho, o teu Amigo Secreto<br>(e PT por uma noite), JJ 💪</p>
   <button class="ghost" id="reset2" style="margin-top:20px">↺ Recomeçar o jogo</button>
 </section>
 </main>
@@ -212,6 +215,7 @@ const $=id=>document.getElementById(id);
 const ov=$('ov'),box=$('box');
 
 const NIV=['Iniciante','Aquecimento feito','Em forma','Domadora de Cobras','Costas em V','Lenda Fit Imperial'];
+const PT=['','O teu PT aprova o aquecimento.','O teu PT diz: só mais uma série!','O teu PT está impressionado.','O teu PT já te chama "Costas em V".','O teu PT ficou sem palavras. 🥲'];
 const buzz=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 let AVN=0;
 function armR(l){
@@ -361,7 +365,7 @@ function kitchen(i,msg){
   setTimeout(()=>{
     const old=Math.min(st.step,5);st.step=Math.max(st.step,i+1);save();render();const nl=Math.min(st.step,5);buzz([50,40,50,40,120]);
     $('bs').textContent='Pronto! '+p.n+' está servido.';
-    $('srv').innerHTML='<div class="lvl"><div class="o">'+avatar(old)+'</div><div class="n">'+avatar(nl)+'</div></div><p class="lvlt">Subiste de nível! 💪</p><p class="muted" style="text-align:center;margin:4px 0 0;font-weight:700">Nível '+nl+': '+NIV[nl]+'</p><p class="muted" style="text-align:center;margin:8px 0 4px">Pista do chef:</p><div class="chal" style="text-align:center">'+p.g+'</div><p class="q" style="text-align:center;margin-top:14px">Chama o empregado JJ e abre o embrulho para descobrires. 🛎️</p>'+
+    $('srv').innerHTML='<div class="lvl"><div class="o">'+avatar(old)+'</div><div class="n">'+avatar(nl)+'</div></div><p class="lvlt">Subiste de nível! 💪</p><p class="muted" style="text-align:center;margin:4px 0 0;font-weight:700">Nível '+nl+': '+NIV[nl]+'</p><p class="muted" style="text-align:center;margin:2px 0 0;font-style:italic">'+PT[nl]+'</p><p class="muted" style="text-align:center;margin:8px 0 4px">Pista do chef:</p><div class="chal" style="text-align:center">'+p.g+'</div><p class="q" style="text-align:center;margin-top:14px">Chama o teu Amigo Secreto e abre o embrulho para descobrires. 🛎️</p>'+
      '<div class="row"><button class="btn" id="back">'+(st.step>=PRATOS.length?'Ver a conta':'Voltar ao menu')+'</button></div>';
     $('back').onclick=()=>{close();if(st.step>=PRATOS.length){final();return}const nx=document.querySelector('.dish.next');if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),60)};
   },2500);
